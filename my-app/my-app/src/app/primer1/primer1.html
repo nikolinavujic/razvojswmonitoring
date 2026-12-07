@@ -1,0 +1,17 @@
+<div>
+  <h3>Primer 1</h3>
+  <!-- for na labeli i id na inputu ih povezuju - klik na labelu fokusira input -->
+  <label for="primer1Name"> One-way binding </label>
+  <br />
+  <!-- Pomocu {{}} zagrada mozemo ispisati vrednost nekog atributa ili funkcije -->
+  Ime: {{ name() }}
+  <br />
+  <!-- Ime: {{ upperName() }} -->
+  <br />
+  <!-- Pomocu [] zagrada, nekom HTML atributu dodeljujemo vrednost iz nekog izraza -> property binding -->
+  <!-- Pomocu () zagrada, prilikom dogadja u View, mozemo da azuriramo Model - event binding -->
+  <!-- $event vezuje objekat tipa event -->
+  <input type="text" id="primer1Name" [disabled]="isDisabled()" (keyup)="rename($event)" />
+  <br />
+  ---------------------------------------------------------------------------------------------------------------------
+</div>

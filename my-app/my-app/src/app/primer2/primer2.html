@@ -1,0 +1,17 @@
+<div>
+  <h3>Primer 2</h3>
+  Ime: {{ name() }}
+  <br />
+  <!-- for na labeli i id na inputu ih povezuju - klik na labelu fokusira input -->
+  <label for="twoWayName"> Two-way binding </label>
+  <br />
+  <!-- [(ngModel)] nam omogucava da vrednost taga u kome se nalazi, vezemo za neku vrednost iz Modela -->
+  <!-- Kada je u pitanju signal, navodi se bez zagrada (name, a ne name()), pa ga Angular sam cita i menja -->
+  <input type="text" id="twoWayName" [(ngModel)]="name" />
+  <br />
+  <label for="oneWayName"> One-way binding </label>
+  <br />
+  <input type="text" id="oneWayName" [disabled]="isDisabled()" (keyup)="rename($event)" />
+  <br />
+  ---------------------------------------------------------------------------------------------------------------------
+</div>

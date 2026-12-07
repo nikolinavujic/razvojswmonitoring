@@ -1,0 +1,30 @@
+<div>
+  <h3>Primer 3</h3>
+  Ime: {{ name() }}
+  <br />
+  <!-- [checked] drzi checkbox uskladjen sa signalom, i kada se showSurname promeni iz koda -->
+  <input
+    type="checkbox"
+    id="showSurname"
+    [checked]="showSurname()"
+    (change)="onShowSurnameChange()"
+  />
+  <label for="showSurname">Prikazi prezime </label>
+  <!--  <input type="checkbox" id="showSurname" [(ngModel)]="showSurname"> <label>Prikazi prezime </label>-->
+  <br />
+  @if (showSurname()) {
+    <div>Prezime: {{ upperSurname() }}</div>
+  } @else {
+    <div>Kliknite na checkbox iznad da biste prikazali prezime.</div>
+  }
+  <br />
+  <input type="text" [(ngModel)]="newName" />
+  <input type="button" value="Dodaj ime" (click)="addName()" />
+  <br />
+  <ol>
+    @for (name of names(); track $index) {
+      <li>{{ name }} <input type="button" (click)="removeName($index)" value="Obrisi ime" /></li>
+    }
+  </ol>
+  ---------------------------------------------------------------------------------------------------------------------
+</div>

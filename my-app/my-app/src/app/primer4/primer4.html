@@ -1,0 +1,15 @@
+<div>
+  <h3>Primer 4 (parent of primer 5)</h3>
+  Poslato od roditelja: <strong>{{ fromParentToChild() }}</strong>
+  <br />
+  Primljeno od deteta: <strong>{{ fromChildToParent() }}</strong>
+  <br />
+  <input type="text" #newValue />
+  <input type="button" (click)="changeValue(newValue)" value="Promeni vrednost" />
+  <br />
+  <!-- Za prosledjivanje vrednosti ka detetu, [naziv atributa u detetu]="naziv atributa u roditelju" -->
+  <app-primer5
+    [receivedFromParent]="fromParentToChild()"
+    (childEmitter)="receiveValue($event)"
+  ></app-primer5>
+</div>

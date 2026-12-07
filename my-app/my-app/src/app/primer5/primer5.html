@@ -1,0 +1,13 @@
+<div style="padding-left: 35px">
+  -----------------------------------------------------------------------------------------------------------------------------------
+  <h3>Primer 5 (child of primer 4)</h3>
+  Poslato od roditelja: <strong>{{ receivedFromParent() }}</strong>
+  <br />
+  <!-- for na labeli i id na inputu ih povezuju - klik na labelu fokusira input -->
+  <label for="valueForParent">Unesite vrednost koja ce biti prosledjena roditelju:</label>
+  <br />
+  <input type="text" id="valueForParent" #newValue />
+  <input type="button" (click)="sendValue(newValue)" value="Posalji vrednost roditelju" />
+  <br />
+  -----------------------------------------------------------------------------------------------------------------------------------
+</div>
